@@ -9,6 +9,7 @@ import { addToCart } from "@/utils/cart";
 import { toggleFavourite } from "@/utils/favourites";
 import ProductCard from "@/components/ProductCard";
 import NavigationBar from "@/components/NavigationBar";
+import FavouriteButton from "@/components/FavouriteButton";
 
 export default function ProductPage() {
   const params = useParams();
@@ -74,7 +75,15 @@ export default function ProductPage() {
           />
         </div>
         <div>
-          <h1 className="text-3xl font-bold mb-2">{product.name}</h1>
+          <div className="flex justify-between items-start mb-2">
+            <h1 className="text-3xl font-bold">{product.name}</h1>
+            <FavouriteButton
+              id={product._id}
+              name={product.name}
+              price={product.price}
+              image={product.image}
+            />
+          </div>
           <p className="text-sm text-gray-400 mb-4">{product.category}</p>
           <p className="text-blue-400 text-2xl font-semibold mb-6">
             ${product.price}
