@@ -8,20 +8,20 @@ export default function ProductCard({
   name,
   category,
   price,
-  variant = "catalogue",
+  variant = "default",
 }: {
   id: string;
   image: string;
   name: string;
   category?: string;
   price: number;
-  variant?: "catalogue" | "similar";
+  variant?: "default" | "minimal";
 }) {
-  const isCatalogue = variant === "catalogue";
+  const isDefault = variant === "default";
   return (
     <div
       className={
-        isCatalogue
+        isDefault
           ? "relative border p-4 shadow-sm bg-gray-900 text-white hover:scale-[1.02] transition-transform duration-200"
           : "relative bg-gray-800 p-4 hover:bg-gray-700 transition"
       }
@@ -32,20 +32,20 @@ export default function ProductCard({
       <Link href={`/catalogue/${id}`} className="block">
         <div
           className={
-            isCatalogue
+            isDefault
               ? "relative w-full h-48 mb-3"
               : "relative w-full h-40 mb-3"
           }
         >
           <Image src={image} alt={name} fill className="object-contain" />
         </div>
-        <h3 className={isCatalogue ? "text-lg font-semibold" : "font-semibold"}>
+        <h3 className={isDefault ? "text-lg font-semibold" : "font-semibold"}>
           {name}
         </h3>
-        {isCatalogue && <p className="text-sm text-gray-400">{category}</p>}
+        {isDefault && <p className="text-sm text-gray-400">{category}</p>}
         <p
           className={
-            isCatalogue ? "text-blue-400 font-bold mt-2" : "text-blue-400"
+            isDefault ? "text-blue-400 font-bold mt-2" : "text-blue-400"
           }
         >
           ${price}
