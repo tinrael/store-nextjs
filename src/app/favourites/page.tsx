@@ -29,7 +29,15 @@ export default function FavouritesPage() {
 
   return (
     <div className="p-8 max-w-4xl mx-auto text-white">
-      <h1 className="text-3xl mb-6 font-bold">Favourites</h1>
+      <div className="flex items-center justify-between mb-6">
+        <h1 className="text-3xl font-bold">Favourites</h1>
+        <Link
+          href="/catalogue"
+          className="px-4 py-2 bg-blue-600 hover:bg-blue-500"
+        >
+          Back
+        </Link>
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {favourites.map((product) => (
