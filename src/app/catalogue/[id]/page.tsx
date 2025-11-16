@@ -110,7 +110,7 @@ export default function ProductPage() {
                 image={product.image}
                 name={product.name}
                 price={product.price}
-                variant="similar"
+                variant="minimal"
               />
             ))}
           </div>
