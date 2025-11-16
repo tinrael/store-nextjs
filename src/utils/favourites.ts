@@ -14,7 +14,7 @@ export function getFavourites(): FavouriteItem[] {
 
 export function addToFavourites(item: FavouriteItem) {
   const favourites = getFavourites();
-  if (!favourites.find((favourites) => favourites.id === item.id)) {
+  if (!favourites.find((favourite) => favourite.id === item.id)) {
     favourites.push(item);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(favourites));
   }
@@ -40,7 +40,7 @@ export function toggleFavourite(item: FavouriteItem) {
 }
 
 export function isFavourite(id: string): boolean {
-  return getFavourites().some((favourites) => favourites.id === id);
+  return getFavourites().some((favourite) => favourite.id === id);
 }
 
 export function clearFavourites() {
