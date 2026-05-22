@@ -16,25 +16,21 @@ export type Product = {
 };
 
 export default function Catalogue() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(3);
-  const [filters, setFilters] = useState<any>({});
-
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  useEffect(() => {
-    const categories = searchParams.get("categories")?.split(",") || [];
-    const minPrice = searchParams.get("minPrice") || "";
-    const maxPrice = searchParams.get("maxPrice") || "";
-    const sortBy = searchParams.get("sortBy") || "";
-    const order = searchParams.get("order") || "";
-    const pageFromUrl = parseInt(searchParams.get("page") || "1", 10);
-
-    setFilters({ categories, minPrice, maxPrice, sortBy, order });
-    setPage(pageFromUrl);
-  }, []);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [page, setPage] = useState(
+    parseInt(searchParams.get("page") || "1", 10)
+  );
+  const [totalPages, setTotalPages] = useState(3);
+  const [filters, setFilters] = useState<any>({
+    categories: searchParams.get("categories")?.split(",") || [],
+    minPrice: searchParams.get("minPrice") || "",
+    maxPrice: searchParams.get("maxPrice") || "",
+    sortBy: searchParams.get("sortBy") || "",
+    order: searchParams.get("order") || "",
+  });
 
   useEffect(() => {
     (async () => {
@@ -61,7 +57,7 @@ export default function Catalogue() {
     })();
   }, [page, filters]);
 
-  async function applyFilters(filters: any) {
+  function applyFilters(filters: any) {
     setFilters(filters);
     setPage(1);
   }
